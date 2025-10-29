@@ -1,61 +1,58 @@
 <template>
-  <div>
-<a
-  class="hover:text-blueGray-500 text-blueGray-700 px-3 py-2 flex items-center text-xs uppercase font-bold"
-  href="#"
-  ref="btnDropdownRef"
-  @click="toggleDropdown($event)"
->
-  Menú
-</a>
+  <div class="relative inline-block">
+    <!-- Botón de menú -->
+    <a
+      href="#"
+      class="hover:text-blueGray-500 text-blueGray-700 px-3 py-2 flex items-center text-xs uppercase font-bold"
+      ref="btnDropdownRef"
+      @click.prevent="toggleDropdown"
+    >
+      Menú
+    </a>
 
+    <!-- Dropdown -->
     <div
       ref="popoverDropdownRef"
-      class="bg-white text-base z-50 float-left py-2 list-none text-left rounded shadow-lg min-w-48"
-      :class="{
-        hidden: !dropdownPopoverShow,
-        block: dropdownPopoverShow,
-      }"
+      class="absolute bg-white z-50 py-2 list-none text-left rounded shadow-lg min-w-48 transition-all duration-150"
+      :class="dropdownPopoverShow ? 'block' : 'hidden'"
     >
-      <!-- Sección de historial -->
-<!-- Sección de navegación -->
-<span class="text-sm pt-2 pb-0 px-4 font-bold block w-full whitespace-nowrap bg-transparent text-blueGray-400">
-  Navegación
-</span>
-<router-link
-  to="/"
-  class="text-sm py-2 px-4 font-normal block w-full whitespace-nowrap bg-transparent text-blueGray-700"
->
-  Inicio
-</router-link>
-<router-link
-  to="/projects"
-  class="text-sm py-2 px-4 font-normal block w-full whitespace-nowrap bg-transparent text-blueGray-700"
->
-  Proyectos
-</router-link>
+      <!-- Navegación -->
+      <span class="text-sm pt-2 pb-0 px-4 font-bold block text-blueGray-400">
+        Navegación
+      </span>
+      <router-link
+        to="/"
+        class="text-sm py-2 px-4 block text-blueGray-700 hover:bg-blueGray-100"
+      >
+        Inicio
+      </router-link>
+      <router-link
+        to="/projects"
+        class="text-sm py-2 px-4 block text-blueGray-700 hover:bg-blueGray-100"
+      >
+        Proyectos
+      </router-link>
 
-<!-- Separador -->
-<div class="h-0 mx-4 my-2 border border-solid border-blueGray-100" />
+      <!-- Separador -->
+      <div class="h-0 mx-4 my-2 border border-solid border-blueGray-100" />
 
-<!-- Sección de contacto -->
-<span class="text-sm pt-2 pb-0 px-4 font-bold block w-full whitespace-nowrap bg-transparent text-blueGray-400">
-  Contacto
-</span>
-<router-link
-  to="/contact"
-  class="text-sm py-2 px-4 font-normal block w-full whitespace-nowrap bg-transparent text-blueGray-700"
->
-  Escríbeme
-</router-link>
-<a
-  href="#"
-  class="text-sm py-2 px-4 font-normal block w-full whitespace-nowrap bg-transparent text-blueGray-700"
-  @click="notReadyAlert"
->
-  Llave pública
-</a>
-
+      <!-- Contacto -->
+      <span class="text-sm pt-2 pb-0 px-4 font-bold block text-blueGray-400">
+        Contacto
+      </span>
+      <router-link
+        to="/contact"
+        class="text-sm py-2 px-4 block text-blueGray-700 hover:bg-blueGray-100"
+      >
+        Escríbeme
+      </router-link>
+      <a
+        href="#"
+        class="text-sm py-2 px-4 block text-blueGray-700 hover:bg-blueGray-100"
+        @click.prevent="notReadyAlert"
+      >
+        Llave pública
+      </a>
     </div>
   </div>
 </template>
@@ -69,9 +66,14 @@ export default {
       dropdownPopoverShow: false,
     };
   },
+  mounted() {
+    document.addEventListener("click", this.handleClickOutside);
+  },
+  beforeDestroy() {
+    document.removeEventListener("click", this.handleClickOutside);
+  },
   methods: {
-    toggleDropdown(event) {
-      event.preventDefault();
+    toggleDropdown() {
       this.dropdownPopoverShow = !this.dropdownPopoverShow;
 
       if (this.dropdownPopoverShow) {
@@ -83,6 +85,22 @@ export default {
           }
         );
       }
+    },
+    handleClickOutside(event) {
+      const dropdown = this.$refs.popoverDropdownRef;
+      const button = this.$refs.btnDropdownRef;
+
+      if (
+        dropdown &&
+        !dropdown.contains(event.target) &&
+        button &&
+        !button.contains(event.target)
+      ) {
+        this.dropdownPopoverShow = false;
+      }
+    },
+    notReadyAlert() {
+      alert("Esta función aún no está disponible.");
     },
   },
 };

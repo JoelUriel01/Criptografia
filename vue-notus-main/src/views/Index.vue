@@ -1,4 +1,5 @@
 <template>
+  
   <div>
     <index-navbar />
 
@@ -107,12 +108,109 @@
   </ul>
 </div>
 
+<section class="py-20 bg-blueGray-100">
+  <div class="container mx-auto px-4">
+    <h2 class="text-4xl font-bold text-center text-blueGray-800 mb-8">Educación</h2>
+    <div class="max-w-4xl mx-auto border-t border-blueGray-300 pt-6">
+      
+      <!-- ESCOM -->
+      <div class="flex justify-between items-start mb-6">
+        <div>
+          <h3 class="text-lg font-semibold text-blueGray-800">ESCOM, IPN <span class="font-normal italic">(sexto semestre)</span></h3>
+          <p class="text-blueGray-600">Ingeniería en Sistemas Computacionales</p>
+        </div>
+        <span class="text-blueGray-500 text-sm mt-1">2025</span>
+      </div>
+
+      <!-- CECyT 2 -->
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="text-lg font-semibold text-blueGray-800">Centro de Estudios Científicos y Tecnológicos Nº 2 "Miguel Bernard", IPN</h3>
+          <p class="text-blueGray-600">Técnico en Metalurgia</p>
+        </div>
+        <span class="text-blueGray-500 text-sm mt-1">2019 - 2022</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 
 
     </div>
     
   </div>
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4 text-center">
+    <!-- Título -->
+    <h2 class="text-4xl font-bold text-blueGray-800 mb-2">Experiencia</h2>
+    <p class="text-blueGray-500 text-lg mb-10">
+      Proyectos y tecnologías que he desarrollado
+    </p>
+
+    <!-- Card de experiencia -->
+    <div class="bg-blueGray-50 shadow-xl rounded-lg p-6 max-w-3xl mx-auto text-left">
+      <div class="flex items-center mb-4">
+        <div class="bg-emerald-500 text-white w-10 h-10 flex items-center justify-center rounded-full mr-4">
+          <i class="fas fa-map-marked-alt"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-blueGray-800">UrbiX – Reportes Ciudadanos</h3>
+          <p class="text-sm text-blueGray-400">Proyecto académico</p>
+        </div>
+      </div>
+
+      <p class="text-blueGray-700 mb-4">
+        Plataforma web para gestionar reportes urbanos, con mapa interactivo, autenticación JWT y paneles administrativos.
+      </p>
+
+      <ul class="text-sm text-blueGray-700 leading-relaxed">
+        <li><strong>Frontend:</strong> Vue.js + TailwindCSS</li>
+        <li><strong>Backend:</strong> Node.js + Express</li>
+        <li><strong>BD:</strong> MySQL + Sequelize</li>
+        <li><strong>Mapas:</strong> Leaflet.js</li>
+      </ul>
+    </div>
+
+<!-- Tecnologías -->
+<div class="flex flex-wrap justify-center items-center gap-6 mt-8 text-blueGray-600 text-sm">
+  <div class="flex flex-col items-center transition-transform duration-300 hover:rotate-12 cursor-pointer">
+    <i class="devicon-c-plain text-3xl"></i>
+    <span class="mt-2">C</span>
+  </div>
+  <div class="flex flex-col items-center transition-transform duration-300 hover:rotate-12 cursor-pointer">
+    <i class="devicon-javascript-plain text-3xl text-yellow-500"></i>
+    <span class="mt-2">JavaScript</span>
+  </div>
+  <div class="flex flex-col items-center transition-transform duration-300 hover:rotate-12 cursor-pointer">
+    <i class="devicon-vuejs-plain text-3xl text-green-500"></i>
+    <span class="mt-2">Vue.js</span>
+  </div>
+  <div class="flex flex-col items-center transition-transform duration-300 hover:rotate-12 cursor-pointer">
+    <i class="devicon-nodejs-plain text-3xl text-green-700"></i>
+    <span class="mt-2">Node.js</span>
+  </div>
+  <div class="flex flex-col items-center transition-transform duration-300 hover:rotate-12 cursor-pointer">
+    <i class="devicon-express-original text-3xl"></i>
+    <span class="mt-2">Express</span>
+  </div>
+  <div class="flex flex-col items-center transition-transform duration-300 hover:rotate-12 cursor-pointer">
+    <i class="devicon-mysql-plain text-3xl text-blue-600"></i>
+    <span class="mt-2">MySQL</span>
+  </div>
+  <div class="flex flex-col items-center transition-transform duration-300 hover:rotate-12 cursor-pointer">
+    <i class="devicon-sequelize-plain text-3xl"></i>
+    <span class="mt-2">Sequelize</span>
+  </div>
+  <div class="flex flex-col items-center transition-transform duration-300 hover:rotate-12 cursor-pointer">
+    <i class="devicon-googlecloud-plain text-3xl text-blue-500"></i>
+    <span class="mt-2">Google Cloud</span>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
 </section>
 
 <section class="bg-white py-10 px-4 rounded-lg shadow-md mt-10">
